@@ -1,105 +1,172 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Carter Digital | Website Design & Development</title>
-<meta name="description" content="Carter Digital builds modern, professional websites for small businesses.">
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#090b10;color:#fff;font-family:Arial,sans-serif;line-height:1.7}
-nav{display:flex;justify-content:space-between;align-items:center;padding:24px 7%;border-bottom:1px solid #222}
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#6095ff}
-a{color:inherit;text-decoration:none}
-.hero{padding:110px 7%;background:radial-gradient(ellipse at top right,#152951,transparent 65%)}
-.tag{color:#80aaff;font-size:12px;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(42px,7vw,85px);line-height:1.05;letter-spacing:-3px;max-width:900px;margin:25px 0}
-h1 span{color:#6095ff}
-p{color:#a5adbb;max-width:650px}
-.btn{display:inline-block;background:#3974ed;color:white;padding:15px 28px;border-radius:8px;font-weight:bold;margin-top:20px}
-section{padding:75px 7%}
-h2{font-size:36px;letter-spacing:-1px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:#11151e;border:1px solid #252d3c;padding:30px;border-radius:14px}
-.card h3{font-size:22px}
-.number{color:#6095ff;font-size:14px}
-.contact{background:#101725;text-align:center}
-.contact p{margin:auto}
-footer{padding:30px 7%;border-top:1px solid #222;color:#8992a3;font-size:13px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Carter Digital builds professional websites for small businesses and offers ongoing website hosting and maintenance.">
+  <meta name="theme-color" content="#090b10">
+  <title>Carter Digital | Website Design &amp; Development</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #090b10;
+      --surface: #111722;
+      --text: #f5f7ff;
+      --muted: #b4bfce;
+      --blue: #86adff;
+      --line: #2a3547;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 Arial, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--blue); outline-offset: 5px; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1, h2, h3 { line-height: 1.12; }
+    h1 { max-width: 13ch; font-size: clamp(2.65rem, 7.8vw, 6rem); letter-spacing: -.065em; }
+    h2 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.045em; }
+    h3 { font-size: clamp(1.3rem, 2.8vw, 1.65rem); letter-spacing: -.025em; }
+    p, .features { color: var(--muted); }
+    .wrap { width: min(70rem, calc(100% - 3rem)); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 1; top: .75rem; left: .75rem; padding: .75rem; background: var(--surface); }
+    .skip-link:not(:focus) { clip-path: inset(50%); }
+    .site-header { border-bottom: 1px solid var(--line); }
+    .nav, .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+    .nav { padding-block: .8rem; }
+    .brand { font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
+    .brand span, h1 span { color: var(--blue); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; }
+    .nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+    .nav a:hover, .footer-inner a:hover { color: var(--blue); }
+    .hero {
+      padding-block: clamp(4rem, 10vw, 8rem);
+      background: radial-gradient(ellipse at 88% 0%, #192d54, transparent 66%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero p { max-width: 36rem; margin: 1.4rem 0 1.75rem; font-size: clamp(1.05rem, 2.5vw, 1.25rem); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border: 1px solid transparent;
+      border-radius: .65rem;
+      padding: .75rem 1.1rem;
+      background: #3266d7;
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+    }
+    .button:hover { background: #2757bf; }
+    .button.secondary { border-color: #657b9f; background: #1b2941; }
+    .button.secondary:hover { background: #263953; }
+    section { padding-block: clamp(3rem, 7vw, 5.25rem); }
+    .section-intro { margin-top: .75rem; max-width: 40rem; }
+    .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .plan {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--surface);
+    }
+    .plan:first-child { border-color: #527cc7; background: linear-gradient(145deg, #18253e, var(--surface) 70%); }
+    .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem; }
+    .price strong { color: var(--text); font-size: 2.9rem; line-height: 1; letter-spacing: -.06em; }
+    .price span { color: var(--blue); font-size: .95rem; font-weight: 700; }
+    .features { padding-left: 1.25rem; }
+    .features li + li { margin-top: .35rem; }
+    .features li::marker { color: var(--blue); }
+    .plan .button { width: 100%; margin-top: auto; }
+    .checkout-note { margin-top: 1rem; font-size: .9rem; }
+    .process { border-block: 1px solid var(--line); background: #0d121b; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin: 1.75rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .steps li { border-top: 2px solid #385b94; padding-top: 1rem; }
+    .steps p { margin-top: .5rem; }
+    .footer-inner { padding-block: 1.5rem; color: var(--muted); font-size: .9rem; }
+    .footer-inner a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 42rem) {
+      .plans, .steps { grid-template-columns: 1fr; }
+      .wrap { width: calc(100% - 2rem); }
+    }
+  </style>
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top">CARTER<span aria-hidden="true">.</span>&nbsp; DIGITAL</a>
+      <div class="nav-links">
+        <a href="#services">Pricing</a>
+        <a href="#process">Our process</a>
+      </div>
+    </nav>
+  </header>
 
-<nav>
-<a class="logo" href="#">CARTER<span>.</span> DIGITAL</a>
-<a href="#services">Services</a>
-</nav>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Your business deserves a <span>better website.</span></h1>
+        <p>Carter Digital designs and builds professional websites to help small businesses establish credibility and attract customers online.</p>
+        <a class="button" href="#services">See services and pricing</a>
+      </div>
+    </div>
 
-<header class="hero">
-<div class="tag">INDEPENDENT DIGITAL AGENCY</div>
-<h1>Your business deserves a <span>better website.</span></h1>
-<p>Modern, professional websites built to help small businesses establish credibility, attract customers, and grow online.</p>
-<a class="btn" href="#services">Explore our services</a>
-</header>
+    <section class="wrap" id="services" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading">Services and pricing</h2>
+      <p class="section-intro">Get a website designed and built for your business, or choose ongoing hosting and maintenance.</p>
+      <div class="plans">
+        <article class="plan">
+          <h3>Website Design &amp; Development</h3>
+          <p class="price"><strong>$299</strong> <span>one-time payment</span></p>
+          <ul class="features">
+            <li>Custom design for your business and brand</li>
+            <li>Responsive development for phones, tablets, and computers</li>
+          </ul>
+          <a class="button" href="https://buy.stripe.com/7sYbJ15GU2d1cEX6ts9MY00">Buy website design &amp; development</a>
+        </article>
+        <article class="plan">
+          <h3>Website Hosting &amp; Maintenance</h3>
+          <p class="price"><strong>$49</strong> <span>per month · recurring subscription</span></p>
+          <ul class="features">
+            <li>Website hosting</li>
+            <li>Ongoing updates and maintenance support</li>
+          </ul>
+          <a class="button secondary" href="https://buy.stripe.com/3cI28r0mAeZN5cv5po9MY01">Subscribe to hosting &amp; maintenance</a>
+        </article>
+      </div>
+      <p class="checkout-note">Checkout is handled by Stripe.</p>
+    </section>
 
-<section id="services">
-<div class="tag">WHAT WE DO</div>
-<h2>Built for your business.</h2>
-<div class="grid">
+    <section class="process" id="process" aria-labelledby="process-heading">
+      <div class="wrap">
+        <h2 id="process-heading">How we build your website</h2>
+        <ol class="steps" role="list">
+          <li><h3>Discover</h3><p>We learn about your business, audience, and goals.</p></li>
+          <li><h3>Build</h3><p>We design and develop a website tailored to your needs.</p></li>
+          <li><h3>Launch</h3><p>We prepare your website to go live.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
 
-<div class="card">
-<div class="number">01</div>
-<h3>Website Design</h3>
-<p>Custom, professional websites designed around your business and brand.</p>
-</div>
-
-<div class="card">
-<div class="number">02</div>
-<h3>Website Development</h3>
-<p>Responsive, fast-loading websites that work across phones, tablets, and computers.</p>
-</div>
-
-<div class="card">
-<div class="number">03</div>
-<h3>Website Maintenance</h3>
-<p>Ongoing updates and support to keep your website running smoothly.</p>
-</div>
-
-</div>
-</section>
-
-<section>
-<div class="tag">OUR PROCESS</div>
-<h2>Simple. Transparent. Effective.</h2>
-<div class="grid">
-<div class="card">
-<h3>Discover</h3>
-<p>We learn about your business, audience, and goals.</p>
-</div>
-<div class="card">
-<h3>Build</h3>
-<p>We design and develop a website tailored to your needs.</p>
-</div>
-<div class="card">
-<h3>Launch</h3>
-<p>We prepare your website for the world to see.</p>
-</div>
-</div>
-</section>
-
-<section class="contact">
-<div class="tag">CARTER DIGITAL</div>
-<h2>Let's build something great.</h2>
-<p>Helping small businesses establish a professional digital presence.</p>
-<a class="btn" href="#services">View services</a>
-</section>
-
-<footer>
-&copy; 2026 Carter Digital. All rights reserved.
-</footer>
-
+  <footer class="wrap footer-inner">
+    <p>&copy; 2026 Carter Digital. All rights reserved.</p>
+    <a href="#services">Back to pricing</a>
+  </footer>
 </body>
 </html>
